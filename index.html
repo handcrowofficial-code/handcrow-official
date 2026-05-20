@@ -1,0 +1,204 @@
+<!DOCTYPE html>  
+<html lang="bn">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>• Handcrow Official | 2026 Premium •</title>  
+    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght=300;400;600;700&family=Montserrat:wght=700;900&display=swap" rel="stylesheet">  
+    
+    <style>  
+        :root {  
+            --gold-gradient: linear-gradient(45deg, #BF953F, #FCF6BA, #B38728, #FBF5B7, #AA771C);  
+            --deep-dark: #010409;  
+            --glass: rgba(255, 255, 255, 0.02);  
+            --glass-border: rgba(255, 255, 255, 0.08);  
+            --live-red: #ff3131;  
+        }  
+        
+        body {  
+            font-family: 'Montserrat', 'Hind Siliguri', sans-serif;  
+            margin: 0;   
+            background: var(--deep-dark);   
+            color: #f8fafc;  
+            overflow-x: hidden;   
+            scroll-behavior: smooth;  
+        }  
+
+        .page {   
+            display: none;   
+            min-height: 100vh;   
+            padding-bottom: 120px;   
+            opacity: 0;   
+        }  
+        .active {   
+            display: block;   
+            animation: pageIn 0.8s ease-out forwards;   
+        }  
+        @keyframes pageIn {  
+            0% { opacity: 0; transform: translateY(30px); filter: blur(10px); }  
+            100% { opacity: 1; transform: translateY(0); filter: blur(0); }  
+        }  
+
+        .luxury-text {  
+            background: var(--gold-gradient);  
+            -webkit-background-clip: text;  
+            -webkit-text-fill-color: transparent;  
+            font-weight: 900;  
+        }  
+
+        .header-controls {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            z-index: 1001;
+        }
+
+        .menu-burger-btn {
+            background: var(--glass);
+            border: 1px solid #BF953F;
+            color: #FCF6BA;
+            padding: 12px 18px;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 700;
+            font-size: 1rem;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .profile-container {   
+            cursor: pointer;   
+            text-align: right;   
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.03);
+            padding: 6px 16px;
+            border-radius: 30px;
+            border: 1px solid #BF953F;
+            transition: 0.3s;
+        }  
+
+        .profile-pic {   
+            width: 35px;   
+            height: 35px;   
+            border-radius: 50%;   
+            border: 1px solid #FCF6BA;   
+            background: #111;   
+            display: flex;   
+            align-items: center;   
+            justify-content: center;   
+            font-size: 1rem;   
+            overflow: hidden;
+        }  
+        .profile-pic img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .side-panel {
+            position: fixed;
+            top: 0;
+            left: -350px;
+            width: 310px;
+            height: 100vh;
+            background: rgba(1, 4, 9, 0.95);
+            backdrop-filter: blur(20px);
+            border-right: 1px solid #BF953F;
+            z-index: 2000;
+            transition: 0.5s cubic-bezier(0.77,0.2,0.05,1.0);
+            padding: 30px 20px;
+        }
+        .side-panel.open { left: 0; }
+        .panel-close-btn { background: transparent; border: none; color: #ff3131; font-size: 1.8rem; cursor: pointer; float: right; }
+        .panel-title { margin-top: 40px; font-size: 1.5rem; }
+
+        .panel-list { margin-top: 30px; display: flex; flex-direction: column; gap: 15px; }
+        .panel-list-item { display: flex; align-items: center; gap: 15px; background: rgba(255, 255, 255, 0.03); border: 1px solid var(--glass-border); padding: 12px; border-radius: 15px; text-decoration: none; color: #fff; }
+
+        .panel-overlay { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: rgba(0,0,0,0.5); z-index: 1999; display: none; }
+        .panel-overlay.active { display: block; }
+
+        .btn-nav { padding: 10px 22px; border-radius: 50px; border: 1px solid #BF953F; background: transparent; color: #FCF6BA; cursor: pointer; font-weight: 700; font-size: 0.85rem; margin: 5px; }  
+        .active-btn { background: var(--gold-gradient); color: #000; }  
+    </style>
+</head>  
+<body>  
+
+    <div class="header-controls">
+        <button class="menu-burger-btn" onclick="togglePanel(true)">☰ MENU</button>
+        <div class="profile-container" id="profileArea" onclick="loginWithGoogle()">  
+            <div id="userDisplay" style="font-size: 0.8rem; color: #FCF6BA; font-weight:600;">Sign In with Google</div>  
+            <div class="profile-pic" id="profilePic">👤</div>  
+        </div>  
+    </div>
+
+    <div class="panel-overlay" id="panelOverlay" onclick="togglePanel(false)"></div>
+    <div class="side-panel" id="sidePanel">
+        <button class="panel-close-btn" onclick="togglePanel(false)">×</button>
+        <h3 class="panel-title luxury-text">PREMIUM</h3>
+    </div>
+
+    <div id="p1" class="page active">  
+        <div style="text-align: center; padding-top: 150px;">  
+            <h1 class="luxury-text" style="font-size: 3.5rem;">HANDCROW</h1>  
+            <button class="btn-nav active-btn" onclick="showP('p1')">Home</button>  
+        </div>  
+    </div>  
+    
+    <script>  
+        const CLIENT_ID = "787007794338-ncemnu36u3f1cb66g8k2hgrb5s90hshk.apps.googleusercontent.com";
+        const REDIRECT_URI = window.location.origin; // স্বয়ংক্রিয়ভাবে বর্তমান ডোমেইন নেবে
+
+        function loginWithGoogle() {
+            if(localStorage.getItem('user_logged_in')) return;
+            const googleAuthUrl = "https://accounts.google.com/o/oauth2/v2/auth?" + 
+                "client_id=" + CLIENT_ID +
+                "&redirect_uri=" + encodeURIComponent(REDIRECT_URI) +
+                "&response_type=token" +
+                "&scope=" + encodeURIComponent("https://www.googleapis.com/auth/userinfo.profile https://www.googleapis.com/auth/userinfo.email") +
+                "&prompt=select_account";
+            window.location.href = googleAuthUrl;
+        }
+
+        function checkGoogleResponse() {
+            const hash = window.location.hash;
+            if (hash) {
+                const params = new URLSearchParams(hash.substring(1));
+                const accessToken = params.get("access_token");
+                if (accessToken) {
+                    fetch("https://www.googleapis.com/oauth2/v3/userinfo", { headers: { "Authorization": `Bearer ${accessToken}` } })
+                    .then(res => res.json())
+                    .then(data => {
+                        localStorage.setItem('user_name', data.given_name);
+                        localStorage.setItem('user_pic', data.picture);
+                        localStorage.setItem('user_logged_in', true);
+                        window.history.replaceState({}, document.title, window.location.pathname);
+                        updateProfileUI(data.given_name, data.picture);
+                    });
+                }
+            } else if(localStorage.getItem('user_logged_in')) {
+                updateProfileUI(localStorage.getItem('user_name'), localStorage.getItem('user_pic'));
+            }
+        }
+
+        function updateProfileUI(name, picUrl) {
+            document.getElementById('userDisplay').innerText = "Hi, " + name;
+            document.getElementById('profilePic').innerHTML = `<img src="${picUrl}" alt="User">`;
+        }
+
+        function showP(id) { document.querySelectorAll('.page').forEach(p => p.classList.remove('active')); document.getElementById(id).classList.add('active'); }
+        function togglePanel(isOpen) { const panel = document.getElementById('sidePanel'); const overlay = document.getElementById('panelOverlay'); if(isOpen) { panel.classList.add('open'); overlay.classList.add('active'); } else { panel.classList.remove('open'); overlay.classList.remove('active'); } }
+
+        window.onload = checkGoogleResponse;
+    </script>  
+</body>  
+</html>
+
